@@ -90,10 +90,9 @@ if run:
                 wait_time = t - request_time
                 total_wait_time += wait_time
 
-                service_duration = random.randint(
-                    1,
-                    service_rate
+                service_duration = max(1, round(11-service_rate)
                 )
+
 
                 server_busy_until[i] = t + service_duration
 
